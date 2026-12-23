@@ -1,5 +1,8 @@
 import { prisma } from "@/lib/db";
 import type { Provider } from "@/lib/models";
+import type { RunStage } from "@/lib/run-stages";
+
+export { RUN_STAGES, STAGE_LABELS, type RunStage } from "@/lib/run-stages";
 
 /**
  * Recording what the agent did.
@@ -55,30 +58,6 @@ export const startRun = async ({
   return run.id;
 };
 
-/**
- * The stages a run passes through, in order.
- *
- * Named here rather than as string literals at each call site, so the set
- * the agent writes and the set the UI renders cannot drift apart — a stage
- * written but never displayed would look like the run hanging.
- */
-export const RUN_STAGES = [
-  "sandbox",
-  "generating",
-  "typecheck",
-  "bundle",
-  "done",
-] as const;
-
-export type RunStage = (typeof RUN_STAGES)[number];
-
-export const STAGE_LABELS: Record<RunStage, string> = {
-  sandbox: "Starting a sandbox",
-  generating: "Generating code",
-  typecheck: "Type-checking",
-  bundle: "Bundling",
-  done: "Done",
-};
 
 /**
  * Record which stage a run has reached.

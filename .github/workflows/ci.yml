@@ -61,7 +61,11 @@ jobs:
         env:
           OPENAI_API_KEY: sk-ci-placeholder
           DATABASE_URL: postgresql://user:pass@localhost:5432/db
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_ci_placeholder
+          # Clerk checks the publishable key's shape while prerendering,
+          # so a bare placeholder fails the build. This dummy has the right
+          # shape: "pk_test_" plus base64 of "example.clerk.accounts.dev$".
+          # It points at no real instance.
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_ZXhhbXBsZS5jbGVyay5hY2NvdW50cy5kZXYk
           CLERK_SECRET_KEY: sk_test_ci_placeholder
           INNGEST_ENCRYPTION_KEY: Y2ktcGxhY2Vob2xkZXIta2V5LW5vdC1hLXNlY3JldA==
 

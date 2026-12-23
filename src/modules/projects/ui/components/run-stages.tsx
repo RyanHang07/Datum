@@ -31,7 +31,7 @@ import { CheckIcon, Loader2Icon, MinusIcon, XIcon } from "lucide-react";
 
 import { useTRPC } from "@/trpc/client";
 import { cn } from "@/lib/utils";
-import { RUN_STAGES, STAGE_LABELS, type RunStage } from "@/lib/runs";
+import { RUN_STAGES, STAGE_LABELS, type RunStage } from "@/lib/run-stages";
 
 type StageState = "pending" | "active" | "pass" | "fail" | "unknown";
 
